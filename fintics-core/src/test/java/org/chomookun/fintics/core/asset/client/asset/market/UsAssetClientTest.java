@@ -6,6 +6,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.chomookun.fintics.core.asset.client.asset.market.UsAssetClient;
 import org.chomookun.fintics.core.asset.model.Dividend;
 import org.chomookun.fintics.core.asset.model.Ohlcv;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.chomookun.arch4j.core.common.test.CoreTestSupport;
 import org.chomookun.fintics.core.FinticsCoreConfiguration;
@@ -87,6 +88,7 @@ class UsAssetClientTest extends CoreTestSupport {
     }
 
     @Test
+    @Tag("manual")
     void getStockAssets() {
         // given
         List<String> exchanges = List.of("NASDAQ", "NYSE", "AMEX");
@@ -107,6 +109,7 @@ class UsAssetClientTest extends CoreTestSupport {
     }
 
     @Test
+    @Tag("manual")
     void getEtfAssets() {
         // when
         List<Asset> assets = createUsAssetClient().getEtfAssets();
@@ -121,6 +124,7 @@ class UsAssetClientTest extends CoreTestSupport {
     }
 
     @Test
+    @Tag("manual")
     void getAssets() {
         // when
         List<Asset> assets = createUsAssetClient().getAssets();
@@ -136,6 +140,7 @@ class UsAssetClientTest extends CoreTestSupport {
 
     @ParameterizedTest
     @MethodSource({"getTestStockAssets", "getTestEtfAssets"})
+    @Tag("manual")
     void getOhlcvs(Asset asset) {
         // when
         List<Ohlcv> ohlcvs = createUsAssetClient().getOhlcvs(asset);
@@ -145,6 +150,7 @@ class UsAssetClientTest extends CoreTestSupport {
 
     @ParameterizedTest
     @MethodSource({"getTestStockAssets", "getTestEtfAssets"})
+    @Tag("manual")
     void getDividends(Asset asset) {
         // when
         List<Dividend> dividends = createUsAssetClient().getDividends(asset);
@@ -154,6 +160,7 @@ class UsAssetClientTest extends CoreTestSupport {
 
     @ParameterizedTest
     @MethodSource("getTestStockAssets")
+    @Tag("manual")
     void populateStockAsset(Asset asset) {
         // when
         createUsAssetClient().populateStockAsset(asset);
@@ -170,6 +177,7 @@ class UsAssetClientTest extends CoreTestSupport {
 
     @ParameterizedTest
     @MethodSource("getTestEtfAssets")
+    @Tag("manual")
     void populateEtfAsset(Asset asset) {
         // when
         createUsAssetClient().populateEtfAsset(asset);
