@@ -87,7 +87,7 @@ public class IconFactory {
                 String etfBrand = assetName.split("\\s+")[0];
                 return switch (etfBrand) {
                     case "KODEX" -> "https://www.samsungfund.com/assets/icons/favicon.png";
-                    case "TIGER" -> "https://www.tigeretf.com/common/images/favicon.ico";
+                    case "TIGER" -> "https://investments.miraeasset.com/tigeretf/common/images/favicon.ico";
                     case "KBSTAR" ->"https://www.kbstaretf.com/favicon.ico";
                     case "KOSEF" -> "https://www.kosef.co.kr/favicon.ico";
                     case "ACE" -> "https://www.aceetf.co.kr/favicon.ico";
