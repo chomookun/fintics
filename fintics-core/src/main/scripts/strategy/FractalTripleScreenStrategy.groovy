@@ -442,7 +442,7 @@ def ohlcv = ohlcvs.first()
 
 def splitType = Ohlcv.Type.DAILY
 def splitPeriod = 200
-def splitSize = 10
+def splitSize = 3
 def splitIndex = -1
 if (variables['split.type']) {
     splitType = variables['split.type'] as Ohlcv.Type
