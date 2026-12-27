@@ -85,7 +85,6 @@ public class LinkResponseFactory {
         List<LinkResponse> links = new ArrayList<>();
         links.add(LinkResponse.of("Yahoo", String.format("https://finance.yahoo.com/quote/%s.L/", asset.getSymbol())));
         links.add(LinkResponse.of("Google", String.format("https://www.google.com/finance/quote/%s:LON",asset.getSymbol())));
-        links.add(LinkResponse.of("Market Watch", String.format("https://www.marketwatch.com/investing/fund/%s?countrycode=uk", asset.getSymbol())));
         return links;
     }
 
