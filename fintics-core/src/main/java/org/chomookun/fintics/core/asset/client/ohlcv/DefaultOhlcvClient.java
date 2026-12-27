@@ -129,6 +129,7 @@ public class DefaultOhlcvClient extends OhlcvClient implements YahooClientSuppor
         switch(exchange) {
             case "XKRX" -> yahooSymbol = String.format("%s.KS", asset.getSymbol());
             case "XKOS" -> yahooSymbol = String.format("%s.KQ", asset.getSymbol());
+            case "LSE" -> yahooSymbol = String.format("%s.L", asset.getSymbol());
             default -> yahooSymbol = asset.getSymbol();
         }
         return yahooSymbol;
