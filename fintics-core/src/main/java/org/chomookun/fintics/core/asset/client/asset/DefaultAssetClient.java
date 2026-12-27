@@ -2,6 +2,7 @@ package org.chomookun.fintics.core.asset.client.asset;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
+import org.chomookun.fintics.core.asset.client.asset.market.GbAssetClient;
 import org.chomookun.fintics.core.asset.client.asset.market.KrAssetClient;
 import org.chomookun.fintics.core.asset.client.asset.market.UpbitAssetClient;
 import org.chomookun.fintics.core.asset.client.asset.market.UsAssetClient;
@@ -28,6 +29,7 @@ public class DefaultAssetClient extends AssetClient {
         super(assetClientProperties);
         assetClients.add(new UsAssetClient(assetClientProperties, objectMapper));
         assetClients.add(new KrAssetClient(assetClientProperties));
+        assetClients.add(new GbAssetClient(assetClientProperties, objectMapper));
         assetClients.add(new UpbitAssetClient(assetClientProperties));
     }
 
