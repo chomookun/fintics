@@ -10,6 +10,7 @@ public class LinkResponseFactory {
         switch (market) {
             case "US" -> links.addAll(getUsLinks(asset));
             case "KR" -> links.addAll(getKrLinks(asset));
+            case "GB" -> links.addAll(getGbLinks(asset));
             case "UPBIT" -> links.addAll(getUpbitLinks(asset));
         }
         return links;
@@ -77,6 +78,14 @@ public class LinkResponseFactory {
             links.add(LinkResponse.of("ETFCheck", String.format("https://www.etfcheck.co.kr/mobile/etpitem/%s", asset.getSymbol())));
         }
         // return
+        return links;
+    }
+
+    static List<LinkResponse> getGbLinks(AssetResponse asset) {
+        List<LinkResponse> links = new ArrayList<>();
+        links.add(LinkResponse.of("Yahoo", String.format("https://finance.yahoo.com/quote/%s.L/", asset.getSymbol())));
+        links.add(LinkResponse.of("Google", String.format("https://www.google.com/finance/quote/%s:LON",asset.getSymbol())));
+        links.add(LinkResponse.of("Market Watch", String.format("https://www.marketwatch.com/investing/fund/%s?countrycode=uk", asset.getSymbol())));
         return links;
     }
 
