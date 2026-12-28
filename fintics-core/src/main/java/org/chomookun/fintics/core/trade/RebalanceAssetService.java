@@ -107,8 +107,10 @@ public class RebalanceAssetService {
         // cancels previous orders
         List<Order> previousOrders = brokerClient.getWaitingOrders();
         for (Order previousOrder : previousOrders) {
-            previousOrder.setQuantity(BigDecimal.ZERO);
-            brokerClient.amendOrder(basketAsset, previousOrder);
+            if (previousOrder.getAssetId().equals(basketAsset.getAssetId())) {
+                previousOrder.setQuantity(BigDecimal.ZERO);
+                brokerClient.amendOrder(basketAsset, previousOrder);
+            }
         }
         // submit new order
         brokerClient.submitOrder(basketAsset, order);

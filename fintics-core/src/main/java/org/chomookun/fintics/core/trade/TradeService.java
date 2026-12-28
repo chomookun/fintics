@@ -281,8 +281,10 @@ public class TradeService {
             // cancels previous orders
             List<Order> previousOrders = brokerClient.getWaitingOrders();
             for (Order previousOrder : previousOrders) {
-                previousOrder.setQuantity(BigDecimal.ZERO);
-                brokerClient.amendOrder(asset, previousOrder);
+                if (previousOrder.getAssetId().equals(order.getAssetId())) {
+                    previousOrder.setQuantity(BigDecimal.ZERO);
+                    brokerClient.amendOrder(asset, previousOrder);
+                }
             }
             // submit new order
             brokerClient.submitOrder(asset, order);
