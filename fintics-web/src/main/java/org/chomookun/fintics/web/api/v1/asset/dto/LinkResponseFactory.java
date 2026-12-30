@@ -21,6 +21,10 @@ public class LinkResponseFactory {
         String symbol = asset.getSymbol();
         String type = Optional.ofNullable(asset.getType()).orElse("");
         String exchange = Optional.ofNullable(asset.getExchange()).orElse("");
+        // google
+        links.add(getGoogleLink(asset));
+        // yahoo
+        links.add(getYahooLink(asset));
         // alphasquare
         links.add(LinkResponse.of("Alphasquare", String.format("https://alphasquare.co.kr/home/market-summary?code=%s", asset.getSymbol())));
         // naver
@@ -45,8 +49,6 @@ public class LinkResponseFactory {
             case "STOCK" -> links.add(LinkResponse.of("Nasdaq", String.format("https://www.nasdaq.com/market-activity/stocks/%s", symbol)));
             case "ETF" -> links.add(LinkResponse.of("Nasdaq", String.format("https://www.nasdaq.com/market-activity/etf/%s", symbol)));
         }
-        // yahoo
-        links.add(LinkResponse.of("Yahoo", String.format("https://finance.yahoo.com/quote/%s", symbol)));
         // finviz
         links.add(LinkResponse.of("Finviz", String.format("https://finviz.com/quote.ashx?t=%s", symbol)));
         // seekingalpha
@@ -66,6 +68,8 @@ public class LinkResponseFactory {
 
     static List<LinkResponse> getKrLinks(AssetResponse asset) {
         List<LinkResponse> links = new ArrayList<>();
+        // google
+        links.add(getGoogleLink(asset));
         // alphasquare
         links.add(LinkResponse.of("Alphasquare", String.format("https://alphasquare.co.kr/home/market-summary?code=%s", asset.getSymbol())));
         // naver
@@ -83,8 +87,10 @@ public class LinkResponseFactory {
 
     static List<LinkResponse> getGbLinks(AssetResponse asset) {
         List<LinkResponse> links = new ArrayList<>();
-        links.add(LinkResponse.of("Yahoo", String.format("https://finance.yahoo.com/quote/%s.L/", asset.getSymbol())));
-        links.add(LinkResponse.of("Google", String.format("https://www.google.com/finance/quote/%s:LON",asset.getSymbol())));
+        // google finance
+        links.add(getGoogleLink(asset));
+        // yahoo finance
+        links.add(getYahooLink(asset));
         return links;
     }
 
@@ -92,6 +98,36 @@ public class LinkResponseFactory {
         return List.of(
                 LinkResponse.of("Upbit", String.format("https://upbit.com/exchange?code=CRIX.UPBIT.%s", asset.getSymbol()))
         );
+    }
+
+    static LinkResponse getGoogleLink(AssetResponse asset) {
+        String exchange = Objects.requireNonNullElse(asset.getExchange(), "");
+        String googleExchange = switch (exchange) {
+            case "LSE" -> "LON";
+            case "XKRX", "KRX" -> "KRX";
+            case "XKOS", "KOSDAQ" -> "KOSDAQ";
+            case "XNYS" -> "NYSE";
+            case "XNAS" -> "NASDAQ";
+            case "XASE" -> "NYSEARCA";
+            case "BATS" -> "BATS";
+            default -> "";
+        };
+        String googleSymbol = String.format("%s:%s", asset.getSymbol(), googleExchange);
+        String url = String.format("https://www.google.com/finance/quote/%s", googleSymbol);
+        return LinkResponse.of("Google", url);
+    }
+
+    static LinkResponse getYahooLink(AssetResponse asset) {
+        String exchange = Objects.requireNonNullElse(asset.getExchange(), "");
+        String yahooSymbolSuffix = switch (exchange) {
+            case "LSE" -> ".L";
+            case "XKRX", "KRX" -> ".KS";
+            case "XKOS", "KOSDAQ" -> ".KQ";
+            default -> "";
+        };
+        String yahooSymbol = asset.getSymbol() + yahooSymbolSuffix;
+        String link = String.format("https://finance.yahoo.com/quote/%s/", yahooSymbol);
+        return LinkResponse.of("Yahoo", link);
     }
 
 }
